@@ -7,7 +7,7 @@ from django.conf import settings
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('home.urls')),
-    path('portfolio/', include('portfolio.urls')),
+    path('portfolio/', include('projects.urls')),
     path('history', include('history.urls')),
     path('blogs/', include('blogs.urls')),
     path('contact', include('contact.urls')),

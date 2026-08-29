@@ -9,8 +9,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <!-- color of address bar in mobile browser -->
     <meta name="theme-color" content="#2B2B35">
-    <!-- favicon  -->
-    <link rel="shortcut icon" href="{% static 'img/thumbnail.ico' %}" type="image/x-icon">
+    <!-- favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23191923'/><text y='70' x='15' font-size='60' font-family='Arial' font-weight='bold' fill='%2354ac42'>M</text></svg>" type="image/svg+xml">
     <!-- bootstrap css -->
     <link rel="stylesheet" href="{% static 'css/plugins/bootstrap.min.css' %}">
     <!-- font awesome css -->
@@ -21,6 +21,8 @@
     <link rel="stylesheet" href="{% static 'css/plugins/fancybox.min.css' %}">
     <!-- main css -->
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!-- custom improvements -->
+    <link rel="stylesheet" href="{% static 'css/custom.css' %}">
 
     <title>MunjurDev - Think Outside the Box!</title>
 </head>
@@ -290,20 +292,17 @@
 
                             {% endblock %}
 
-                            <!-- container -->
-                            <div class="container-fluid">
+                            <!-- spacer -->
+                            <div style="height: 40px;"></div>
 
-                                <!-- footer -->
-                                <footer>
-                                    <!-- copyright -->
-                                    <div class="art-copy">{{leftbar.copy_write}}</div>
-                                    <!-- author ( Please! Do not delete it. You are awesome! :) -->
-                                    <div>Developer:&#160; <a href="https:#">{{leftbar.developer}}</a></div>
-                                </footer>
-                                <!-- footer end -->
-
-                            </div>
-                            <!-- container end -->
+                            <!-- footer -->
+                            <footer>
+                                <!-- copyright -->
+                                <div class="art-copy">{{leftbar.copy_write}}</div>
+                                <!-- author -->
+                                <div>Developer:&#160; <a href="https://github.com/munjur01" target="_blank">{{leftbar.developer}}</a></div>
+                            </footer>
+                            <!-- footer end -->
 
                         </div>
                         <!-- scroll frame end -->
@@ -372,14 +371,32 @@
 
         <!-- preloader -->
         <div class="art-preloader">
-            <!-- preloader content -->
-            <div class="art-preloader-content">
-                <!-- title -->
-                <h4>MunjurDev.net</h4>
-                <!-- progressbar -->
-                <div id="preloader" class="art-preloader-load"></div>
+            <div class="preloader-wrapper">
+                <!-- animated logo -->
+                <div class="preloader-logo">
+                    <span class="preloader-letter" style="--i:0">M</span>
+                    <span class="preloader-letter" style="--i:1">U</span>
+                    <span class="preloader-letter" style="--i:2">N</span>
+                    <span class="preloader-letter" style="--i:3">J</span>
+                    <span class="preloader-letter" style="--i:4">U</span>
+                    <span class="preloader-letter" style="--i:5">R</span>
+                    <span class="preloader-letter" style="--i:6">D</span>
+                    <span class="preloader-letter" style="--i:7">E</span>
+                    <span class="preloader-letter" style="--i:8">V</span>
+                </div>
+                <!-- subtitle -->
+                <div class="preloader-subtitle">Think Outside the Box!</div>
+                <!-- dots loader -->
+                <div class="preloader-dots">
+                    <span class="preloader-dot"></span>
+                    <span class="preloader-dot"></span>
+                    <span class="preloader-dot"></span>
+                </div>
+                <!-- progress bar -->
+                <div class="preloader-progress">
+                    <div class="preloader-progress-bar"></div>
+                </div>
             </div>
-            <!-- preloader content end -->
         </div>
         <!-- preloader end -->
 
@@ -409,6 +426,8 @@
 
     <!-- main js -->
     <script src="{% static 'js/main.js' %}"></script>
+    <!-- custom improvements -->
+    <script src="{% static 'js/custom.js' %}"></script>
 
 </body>
 

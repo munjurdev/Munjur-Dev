@@ -32,10 +32,15 @@
       <!-- grid item -->
       <div class="art-grid-item {{ project.category }}">
         <!-- grid item frame -->
+        {% if project.cover_image %}
         <a data-fancybox="gallery" data-no-swup href="{{ project.cover_image.url }}"
           class="art-a art-portfolio-item-frame art-square">
-          <!-- img -->
           <img src="{{ project.cover_image.url }}" alt="{{ project.title }}">
+        {% else %}
+        <a href="{% url 'portfolio_details' project.id %}"
+          class="art-a art-portfolio-item-frame art-square">
+          <img src="{% static 'img/bg.jpg' %}" alt="{{ project.title }}">
+        {% endif %}
           <!-- zoom icon -->
           <span class="art-item-hover"><i class="fas fa-expand"></i></span>
         </a>

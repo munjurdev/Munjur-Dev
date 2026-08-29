@@ -36,10 +36,15 @@
       <!-- project cover -->
       <div class="art-a art-project-cover">
         <!-- item frame -->
+        {% if project.cover_image %}
         <a data-fancybox="gallery" data-no-swup href="{{ project.cover_image.url }}"
           class="art-portfolio-item-frame art-horizontal">
-          <!-- img -->
           <img src="{{ project.cover_image.url }}" alt="item">
+        {% else %}
+        <a href="#"
+          class="art-portfolio-item-frame art-horizontal">
+          <img src="{% static 'img/bg.jpg' %}" alt="item">
+        {% endif %}
           <!-- zoom icon -->
           <span class="art-item-hover"><i class="fas fa-expand"></i></span>
         </a>

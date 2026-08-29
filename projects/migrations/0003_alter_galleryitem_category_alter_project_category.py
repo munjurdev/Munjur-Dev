@@ -7,7 +7,7 @@ class Migration(migrations.Migration):
 
     dependencies = [
         (
-            "portfolio",
+            "projects",
             "0002_remove_project_client_name_remove_project_final_date_and_more",
         ),
     ]
