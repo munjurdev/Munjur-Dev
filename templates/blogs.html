@@ -16,15 +16,15 @@
         {% for post in blogs_data %}
         <div class="col-lg-4">
             <div class="art-a art-blog-card">
-                <a href="{% url 'blog_details' post.pk %}" class="art-port-cover">
+                <a href="{% url 'blog_detail' post.pk %}" class="art-port-cover">
                     <img src="{{ post.cover_image.url }}" alt="blog post">
                 </a>
                 <div class="art-post-description">
-                    <a href="{% url 'blog_details' post.pk %}">
+                    <a href="{% url 'blog_detail' post.pk %}">
                         <h5 class="mb-15">{{ post.title }}</h5>
                     </a>
                     <div class="mb-15"></div>
-                    <a href="{% url 'blog_details' post.pk %}" class="art-link art-color-link art-w-chevron">Read more</a>
+                    <a href="{% url 'blog_detail' post.pk %}" class="art-link art-color-link art-w-chevron">Read more</a>
                 </div>
             </div>
         </div>
@@ -40,7 +40,7 @@
   <!-- menu item -->
   <li class="menu-item"><a href="{% url 'home' %}">Home</a></li>
   <!-- menu item -->
-  <li class="menu-item"><a href="{% url 'portfolio' %}">Portfolio</a></li>
+  <li class="menu-item"><a href="{% url 'projects' %}">Portfolio</a></li>
   <!-- menu item -->
   <li class="menu-item"><a href="{% url 'history' %}">History</a></li>
   <!-- menu item -->

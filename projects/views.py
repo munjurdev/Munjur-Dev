@@ -3,7 +3,7 @@ from .models import Project
 from home.models import Testimonial, Counter
 from layouts.models import LeftSideBar
 
-def portfolio(request):
+def projects(request):
     projects_data = Project.objects.all()
     leftbar = LeftSideBar.objects.first()
     context = {
@@ -12,7 +12,7 @@ def portfolio(request):
     }
     return render(request, 'portfolio.html', context=context)
 
-def portfolio_details(request, project_id):
+def project_details(request, project_id):
     project = get_object_or_404(
         Project.objects.prefetch_related('gallery_items'),
         id=project_id

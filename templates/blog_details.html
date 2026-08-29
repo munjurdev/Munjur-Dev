@@ -126,7 +126,7 @@
                         <!-- blog post card -->
                         <div class="art-a art-blog-card">
                             <!-- post cover -->
-                            <a href="{% url 'blog_details' post.pk %}" class="art-port-cover">
+                            <a href="{% url 'blog_detail' post.pk %}" class="art-port-cover">
                                 <!-- img -->
                                 <img src="{{ post.cover_image.url }}" alt="{{ post.title }}">
                             </a>
@@ -134,11 +134,11 @@
                             <!-- post description -->
                             <div class="art-post-description">
                                 <!-- title -->
-                                <a href="{% url 'blog_details' post.pk %}">
+                                <a href="{% url 'blog_detail' post.pk %}">
                                     <h5 class="mb-15">{{ post.title }}</h5>
                                 </a>
                                 <!-- link -->
-                                <a href="{% url 'blog_details' post.pk %}"
+                                <a href="{% url 'blog_detail' post.pk %}"
                                     class="art-link art-color-link art-w-chevron">Read more</a>
                             </div>
                             <!-- post description end -->
@@ -202,7 +202,7 @@
     <!-- menu item -->
     <li class="menu-item"><a href="{% url 'home' %}">Home</a></li>
     <!-- menu item -->
-    <li class="menu-item"><a href="{% url 'portfolio' %}">Portfolio</a></li>
+    <li class="menu-item"><a href="{% url 'projects' %}">Portfolio</a></li>
     <!-- menu item -->
     <li class="menu-item"><a href="{% url 'history' %}">History</a></li>
     <!-- menu item -->

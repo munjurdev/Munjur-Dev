@@ -6,10 +6,12 @@ from django.conf import settings
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+
+    # Application URLs
     path('', include('home.urls')),
-    path('portfolio/', include('projects.urls')),
+    path('projects', include('projects.urls')),
     path('history', include('history.urls')),
-    path('blogs/', include('blogs.urls')),
+    path('blogs', include('blogs.urls')),
     path('contact', include('contact.urls')),
     path('layouts', include('layouts.urls')),
     

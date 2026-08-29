@@ -126,5 +126,8 @@ MEDIA_ROOT = os.path.join(BASE_DIR,'media')
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+# Disable automatic trailing slash redirect
+APPEND_SLASH = False
+
 # Silence CKEditor 4 deprecation warning (ckeditor.W001)
 SILENCED_SYSTEM_CHECKS = ['ckeditor.W001']

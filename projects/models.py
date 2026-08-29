@@ -9,6 +9,10 @@ class Project(models.Model):
     duration = models.CharField(max_length=100, null=True)
     status = models.CharField(max_length=50)
 
+    class Meta:
+        verbose_name = 'Project'
+        verbose_name_plural = 'Projects'
+
     def __str__(self):
         return self.title
 
@@ -16,3 +20,7 @@ class GalleryItem(models.Model):
     project = models.ForeignKey(Project, related_name='gallery_items', on_delete=models.CASCADE)
     image = models.ImageField(upload_to='gallery_images/')
     category = models.CharField(max_length=100, db_index=True)
+
+    class Meta:
+        verbose_name = 'Gallery Item'
+        verbose_name_plural = 'Gallery Items'
