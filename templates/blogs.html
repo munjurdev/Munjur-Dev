@@ -1,0 +1,52 @@
+{% extends "layouts.html" %}
+
+{% block content %}
+{% load static %}
+
+<div class="container-fluid">
+    <div class="row p-30-0">
+        <div class="col-lg-12">
+            <div class="art-section-title">
+                <div class="art-title-frame">
+                    <h4>Blog Post</h4>
+                </div>
+            </div>
+        </div>
+
+        {% for post in blogs_data %}
+        <div class="col-lg-4">
+            <div class="art-a art-blog-card">
+                <a href="{% url 'blog_details' post.pk %}" class="art-port-cover">
+                    <img src="{{ post.cover_image.url }}" alt="blog post">
+                </a>
+                <div class="art-post-description">
+                    <a href="{% url 'blog_details' post.pk %}">
+                        <h5 class="mb-15">{{ post.title }}</h5>
+                    </a>
+                    <div class="mb-15"></div>
+                    <a href="{% url 'blog_details' post.pk %}" class="art-link art-color-link art-w-chevron">Read more</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+{% endblock %}
+
+{% block menu%}
+<!-- menu list -->
+<ul class="main-menu">
+  <!-- menu item -->
+  <li class="menu-item"><a href="{% url 'home' %}">Home</a></li>
+  <!-- menu item -->
+  <li class="menu-item"><a href="{% url 'portfolio' %}">Portfolio</a></li>
+  <!-- menu item -->
+  <li class="menu-item"><a href="{% url 'history' %}">History</a></li>
+  <!-- menu item -->
+  <li class="menu-item current-menu-item"><a href="{% url 'blogs' %}">Blogs</a></li>
+  <!-- menu item -->
+  <li class="menu-item"><a href="{% url 'contact' %}">Contact</a></li>
+</ul>
+<!-- menu list end -->
+{% endblock %}

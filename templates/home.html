@@ -1,0 +1,327 @@
+{% extends "layouts.html" %}
+
+{% block content %}
+{% load static %}
+<!-- container -->
+<div class="container-fluid">
+
+  <!-- row -->
+  <div class="row p-100-0 p-lg-0-0 p-md-15-0">
+    <!-- col -->
+    <div class="col-lg-12">
+
+      <!-- banner -->
+      <div class="art-a art-banner" style="background-image: url('{{ banner.background_image.url }}')">
+
+        <!-- banner back -->
+        <div class="art-banner-back"></div>
+        <!-- banner dec -->
+        <div class="art-banner-dec"></div>
+        <!-- banner overlay -->
+        <div class="art-banner-overlay">
+          <!-- main title -->
+          <div class="art-banner-title">
+            <!-- title -->
+            <h1 class="mb-15">{{ banner.title }}</h1>
+            <!-- suptitle -->
+            <div class="art-lg-text art-code mb-25">&lt;<i>code</i>&gt; {{ banner.subtitle }} <span class="txt-rotate"
+                data-period="2000"
+                data-rotate='[ "web applications.", "automation tools.", "API." ]'></span>&lt;/<i>code</i>&gt;
+            </div>
+            <div class="art-buttons-frame">
+              <!-- button -->
+              <a href="{% url 'portfolio' %}" class="art-btn art-btn-md"><span>{{ banner.button_text }}</span></a>
+            </div>
+          </div>
+          <!-- main title end -->
+
+        </div>
+        <!-- banner overlay end -->
+      </div>
+      <!-- banner end -->
+
+    </div>
+    <!-- col end -->
+  </div>
+  <!-- row end -->
+
+</div>
+<!-- container end -->
+
+
+<!-- container -->
+<div class="container-fluid">
+
+  <!-- row -->
+  <div class="row p-30-0">
+
+    {% for counter in counters %}
+    <!-- col -->
+    <div class="col-md-3 col-6">
+
+      <!-- counter frame -->
+      <div class="art-counter-frame">
+        <!-- counter -->
+        <div class="art-counter-box">
+          <!-- counter number -->
+          <span class="art-counter">{{ counter.count }}</span>
+          {% if counter.plus_sign %}
+          <span class="art-counter-plus">+</span>
+          {% endif %}
+        </div>
+        <!-- counter end -->
+        <!-- title -->
+        <h6>{{ counter.title }}</h6>
+      </div>
+      <!-- counter frame end -->
+
+    </div>
+    <!-- col end -->
+    {% endfor %}
+
+  </div>
+  <!-- row end -->
+
+</div>
+<!-- container end -->
+
+
+<!-- container -->
+<div class="container-fluid">
+
+  <!-- row -->
+  <div class="row">
+
+    <!-- col -->
+    <div class="col-lg-12">
+
+      <!-- section title -->
+      <div class="art-section-title">
+        <!-- title frame -->
+        <div class="art-title-frame">
+          <!-- title -->
+          <h4>My Services</h4>
+        </div>
+        <!-- title frame end -->
+      </div>
+      <!-- section title end -->
+
+    </div>
+    <!-- col end -->
+    {% for service in service_data %}
+    <!-- col -->
+    <div class="col-lg-4 col-md-6">
+
+      <!-- service -->
+      <div class="art-a art-service-icon-box">
+        <!-- service content -->
+        <div class="art-service-ib-content">
+          <!-- title -->
+          <h5 class="mb-15">{{ service.title }}</h5>
+          <!-- text -->
+          <div class="mb-15">{{ service.description }}</div>
+          <!-- button -->
+          <div class="art-buttons-frame"><a href="{% url 'contact' %}"
+              class="art-link art-color-link art-w-chevron">Order now</a></div>
+        </div>
+        <!-- service content end -->
+      </div>
+      <!-- service end -->
+
+    </div>
+    <!-- col end -->
+    {% endfor %}
+
+  </div>
+  <!-- row end -->
+
+</div>
+<!-- container end -->
+
+<!-- container -->
+<div class="container-fluid">
+  <!-- row -->
+  <div class="row p-0-0">
+    <!-- section title -->
+    <div class="col-lg-12">
+      <div class="art-section-title">
+        <div class="art-title-frame">
+          <h4>Price Plans</h4>
+        </div>
+      </div>
+    </div>
+    <!-- section title end -->
+
+    {% for pricing in pricing_list %}
+    <!-- col -->
+    <div class="col-lg-4">
+      <!-- price -->
+      <div class="art-a art-price">
+        <!-- price body -->
+        <div class="art-price-body">
+          <h5 class="mb-30">{{ pricing.title }}</h5>
+          <!-- price cost -->
+          <div class="art-price-cost">
+            <div class="art-number">{{ pricing.price }}<sup>*</sup></div>
+          </div>
+          <!-- price cost end -->
+          <!-- price list -->
+          <ul class="art-price-list">
+            {% for feature in pricing.features.all %}
+            <li class="{% if feature.is_empty %}art-empty-item{% endif %}">{{ feature.name }}</li>
+            {% endfor %}
+          </ul>
+          <!-- price list end -->
+          <!-- button -->
+          <a href="{{ pricing.order_link }}" class="art-link art-color-link art-w-chevron">Order now</a>
+          <div class="art-asterisk"><sup>*</sup>{{ pricing.note }}</div>
+        </div>
+        <!-- price body end -->
+      </div>
+      <!-- price end -->
+    </div>
+    <!-- col end -->
+    {% endfor %}
+  </div>
+  <!-- row end -->
+</div>
+<!-- container end -->
+
+<!-- container -->
+<div class="container-fluid">
+
+  <!-- row -->
+  <div class="row">
+
+    <!-- col -->
+    <div class="col-lg-12">
+
+      <!-- section title -->
+      <div class="art-section-title">
+        <!-- title frame -->
+        <div class="art-title-frame">
+          <!-- title -->
+          <h4>Recommendations</h4>
+        </div>
+        <!-- title frame end -->
+      </div>
+      <!-- section title end -->
+
+    </div>
+    <!-- col end -->
+
+    <!-- col -->
+    <div class="col-lg-12">
+
+      <!-- slider container -->
+      <div class="swiper-container art-testimonial-slider" style="overflow: visible">
+        <!-- slider wrapper -->
+        <div class="swiper-wrapper">
+          {% for testimonial in testimonials %}
+          <!-- slide -->
+          <div class="swiper-slide">
+            <!-- testimonial -->
+            <div class="art-a art-testimonial">
+              <!-- testimonial body -->
+              <div class="testimonial-body">
+                <!-- photo -->
+                <img class="art-testimonial-face" src="{{ testimonial.image.url }}" alt="face">
+                <!-- name -->
+                <h5>{{ testimonial.name }}</h5>
+                <div class="art-el-suptitle mb-15">{{ testimonial.title }}</div>
+                <!-- text -->
+                <div class="mb-15">{{ testimonial.content }}</div>
+              </div>
+              <!-- testimonial body end -->
+              <!-- testimonial footer -->
+              <div class="art-testimonial-footer">
+                <div class="art-left-side">
+                  <!-- star rate -->
+                  <ul class="art-star-rate">
+                    <li><i class="fas fa-star"></i></li>
+                    <li><i class="fas fa-star"></i></li>
+                    <li><i class="fas fa-star"></i></li>
+                    <li><i class="fas fa-star"></i></li>
+                    <li><i class="fas fa-star"></i></li>
+                  </ul>
+                  <!-- star rate end -->
+                </div>
+                <div class="art-right-side">
+
+                </div>
+              </div>
+              <!-- testimonial footer end -->
+            </div>
+            <!-- testimonial end -->
+
+          </div>
+          <!-- slide end -->
+          {% endfor %}
+        </div>
+        <!-- slider wrapper end -->
+      </div>
+      <!-- slider container end -->
+
+    </div>
+    <!-- col end -->
+
+    <!-- col -->
+    <div class="col-lg-12">
+
+      <!-- slider navigation -->
+      <div class="art-slider-navigation">
+
+        <!-- left side -->
+        <div class="art-sn-left">
+
+          <!-- slider pagination -->
+          <div class="swiper-pagination"></div>
+
+        </div>
+        <!-- left side end -->
+
+        <!-- right side -->
+        <div class="art-sn-right">
+
+          <!-- slider navigation -->
+          <div class="art-slider-nav-frame">
+            <!-- prev -->
+            <div class="art-slider-nav art-testi-swiper-prev"><i class="fas fa-chevron-left"></i></div>
+            <!-- next -->
+            <div class="art-slider-nav art-testi-swiper-next"><i class="fas fa-chevron-right"></i></div>
+          </div>
+          <!-- slider navigation -->
+
+        </div>
+        <!-- right side end -->
+
+      </div>
+      <!-- slider navigation end -->
+
+    </div>
+    <!-- col end -->
+
+  </div>
+  <!-- row end -->
+
+</div>
+<!-- container end -->
+
+{% endblock %}
+
+{% block menu%}
+<!-- menu list -->
+<ul class="main-menu">
+  <!-- menu item -->
+  <li class="menu-item current-menu-item"><a href="{% url 'home' %}">Home</a></li>
+  <!-- menu item -->
+  <li class="menu-item"><a href="{% url 'portfolio' %}">Portfolio</a></li>
+  <!-- menu item -->
+  <li class="menu-item"><a href="{% url 'history' %}">History</a></li>
+  <!-- menu item -->
+  <li class="menu-item"><a href="{% url 'blogs' %}">Blogs</a></li>
+  <!-- menu item -->
+  <li class="menu-item"><a href="{% url 'contact' %}">Contact</a></li>
+</ul>
+<!-- menu list end -->
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends "layouts.html" %}
+
+{% block content %}
+{% load static %}
+<!-- container -->
+<div class="container-fluid">
+
+  <!-- row -->
+  <div class="row p-30-0">
+
+    <!-- col -->
+    <div class="col-lg-6">
+
+      <!-- section title -->
+      <div class="art-section-title">
+        <!-- title frame -->
+        <div class="art-title-frame">
+          <!-- title -->
+          <h4>Educational Qualification</h4>
+        </div>
+        <!-- title frame end -->
+      </div>
+      <!-- section title end -->
+
+      <!-- timeline -->
+      <div class="art-timeline art-gallery">
+        {% for education in educations %}
+        <div class="art-timeline-item">
+          <div class="art-timeline-mark-light"></div>
+          <div class="art-timeline-mark"></div>
+
+          <div class="art-a art-timeline-content">
+            <div class="art-card-header">
+              <div class="art-left-side">
+                <h5>{{ education.degree }}</h5>
+                <div class="art-el-suptitle mb-15">{{ education.institution }}, {{ education.location }}</div>
+              </div>
+              <div class="art-right-side">
+                <span class="art-date">{{ education.start_date|date:"M Y" }} - {{ education.end_date|date:"M Y"}}
+                </span>
+              </div>
+            </div>
+
+            <p>{{ education.description }}</p>
+            {% if education.certificate_url %}
+            <a data-fancybox="diplome" data-no-swup href="{{ education.certificate_url.url }}"
+              class="art-link art-color-link art-w-chevron">Certificate</a>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <!-- timeline end -->
+
+    </div>
+    <!-- End col -->
+
+    <!-- col -->
+    <div class="col-lg-6">
+
+      <!-- section title -->
+      <div class="art-section-title">
+        <!-- title frame -->
+        <div class="art-title-frame">
+          <!-- title -->
+          <h4>Experience</h4>
+        </div>
+        <!-- title frame end -->
+      </div>
+      <!-- section title end -->
+
+      <!-- timeline -->
+      <div class="art-timeline art-gallery">
+        {% for experience in experiences %}
+        <div class="art-timeline-item">
+          <div class="art-timeline-mark-light"></div>
+          <div class="art-timeline-mark"></div>
+
+          <div class="art-a art-timeline-content">
+            <div class="art-card-header">
+              <div class="art-left-side">
+                <h5>{{ experience.title }}</h5>
+                <div class="art-el-suptitle mb-15">{{ experience.company }}, {{ experience.location }}</div>
+              </div>
+              <div class="art-right-side">
+                <span class="art-date">{{ experience.start_date|date:"M Y" }} - {{ experience.end_date|date:"M Y"}}
+                </span>
+              </div>
+            </div>
+
+            <p>{{ experience.description }}</p>
+            {% if experience.certificate_url %}
+            <a data-fancybox="diplome" data-no-swup href="{{ experience.certificate_url.url }}"
+              class="art-link art-color-link art-w-chevron">Certificate</a>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <!-- timeline end -->
+
+    </div>
+    <!-- End col -->
+
+  </div>
+  <!-- row end -->
+
+</div>
+<!-- container end -->
+{% endblock %}
+
+{% block menu %}
+<!-- menu list -->
+<ul class="main-menu">
+  <!-- menu item -->
+  <li class="menu-item"><a href="{% url 'home' %}">Home</a></li>
+  <!-- menu item -->
+  <li class="menu-item"><a href="{% url 'portfolio' %}">Portfolio</a></li>
+  <!-- menu item -->
+  <li class="menu-item current-menu-item"><a href="{% url 'history' %}">History</a></li>
+  <!-- menu item -->
+  <li class="menu-item"><a href="{% url 'blogs' %}">Blogs</a></li>
+  <!-- menu item -->
+  <li class="menu-item"><a href="{% url 'contact' %}">Contact</a></li>
+</ul>
+<!-- menu list end -->
+{% endblock %}
